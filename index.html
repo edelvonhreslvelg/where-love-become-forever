@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Words Become Forever</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #030504;
+  color: #e8e8e8;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: none;
+  padding: 45px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+section.active {
+  display: flex;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #d7b6bd;
+  font-size: clamp(28px, 7vw, 43px);
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #c98d9b;
+  font-weight: normal;
+  font-size: 27px;
+}
+
+p {
+  max-width: 650px;
+  line-height: 1.9;
+  color: #c9c4c5;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 27px;
+  color: #f0dce1;
+  background: transparent;
+  border: 1px solid #a34d62;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #762d43;
+  box-shadow: 0 0 22px #8e304b;
+}
+
+.rose-wrap {
+  width: min(94vw, 440px);
+  margin: 5px auto 0;
+  filter: drop-shadow(0 0 13px rgba(160, 20, 52, .22));
+}
+
+.rose-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rose-words {
+  fill: #c7193d;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.stem-words {
+  fill: #4baf70;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.rose-hint {
+  color: #a7a0a2;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 0;
+}
+
+.memory-card {
+  width: min(90vw, 620px);
+  padding: 30px 24px;
+  border: 1px solid rgba(169, 83, 105, .35);
+  background: rgba(40, 12, 22, .25);
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(104, 22, 46, .12);
+}
+
+.memory-symbol {
+  color: #b94d68;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.small-note {
+  color: #8d8588;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 28px;
+}
+
+.dance-stage {
+  width: min(95vw, 650px);
+  margin: 10px auto;
+}
+
+.dance-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dance-text {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.girl-text { fill: #eee5e8; }
+.hair-text { fill: #e4bd50; }
+.boy-text { fill: #aeb3c0; }
+.boy-hair { fill: #9a6845; }
+
+.dancer-left {
+  transform-origin: 190px 280px;
+  animation: swayLeft 4s ease-in-out infinite;
+}
+
+.dancer-right {
+  transform-origin: 365px 280px;
+  animation: swayRight 4s ease-in-out infinite;
+}
+
+@keyframes swayLeft {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes swayRight {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+.final-words {
+  color: #c96b82;
+  font-size: clamp(28px, 7vw, 43px);
+  letter-spacing: 5px;
+  margin-top: 5px;
+  text-shadow: 0 0 20px rgba(201, 60, 94, .35);
+}
+
+@media (max-width: 480px) {
+  section { padding: 30px 14px; }
+  .rose-wrap { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1. THE ROSE -->
+
+<section id="rose" class="active">
+  <h1>Where Words Become Forever</h1>
+
+  <p>
+    Some feelings are too meaningful to be expressed
+    with just a few words.
+  </p>
+
+  <div class="rose-wrap">
+    <svg class="rose-svg" viewBox="0 0 420 540"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <!-- The letters are clipped into the silhouette of a rosebud -->
+        <clipPath id="roseBud">
+          <path d="
+            M210 48
+            C166 18 105 43 91 103
+            C76 166 121 213 155 246
+            C172 264 183 282 184 307
+            L236 307
+            C237 282 249 263 267 245
+            C302 211 346 164 330 103
+            C315 42 254 18 210 48 Z
+
+            M210 48
+            C192 77 165 82 137 72
+            C149 110 175 130 210 135
+            C245 130 271 110 283 72
+            C255 82 228 77 210 48 Z
+          "/>
+        </clipPath>
+
+        <path id="stemCurve" d="M210 305 C205 365 229 414 211 493"/>
+      </defs>
+
+      <!-- Red letters create the rosebud itself -->
+      <g clip-path="url(#roseBud)" class="rose-words">
+        <text x="0" y="65" font-size="17">I love you · I love you · I love you ·</text>
+        <text x="-35" y="85" font-size="18">I love you · I love you · I love you · I love you</text>
+        <text x="-50" y="105" font-size="19">I love you · I love you · I love you · I love you</text>
+        <text x="-40" y="125" font-size="20">I love you · I love you · I love you · I love you</text>
+        <text x="-55" y="145" font-size="21">I love you · I love you · I love you · I love you</text>
+        <text x="-45" y="165" font-size="22">I love you · I love you · I love you · I love you</text>
+        <text x="-60" y="185" font-size="22">I love you · I love you · I love you · I love you</text>
+        <text x="-45" y="205" font-size="21">I love you · I love you · I love you · I love you</text>
+        <text x="-30" y="225" font-size="20">I love you · I love you · I love you · I love you</text>
+        <text x="-10" y="245" font-size="19">I love you · I love you · I love you ·</text>
+        <text x="10" y="265" font-size="18">I love you · I love you · I love you</text>
+        <text x="25" y="285" font-size="17">I love you · I love you · I love you</text>
+        <text x="55" y="305" font-size="16">I love you · I love you</text>
+      </g>
+
+      <!-- Green coding letters form the stem and leaves -->
+      <g class="stem-words">
+        <text>
+          <textPath href="#stemCurve">
+            0101 · LOVE · 1010 · DREAMS · 0101 · ALWAYS · 1010 ·
+          </textPath>
+        </text>
+        <text x="80" y="380"> &lt; LOVE /&gt; </text>
+        <text x="250" y="420"> { ALWAYS } </text>
+        <text x="110" y="465"> &lt; FOREVER /&gt; </text>
+      </g>
+
+      <!-- Decorative leafy curves -->
+      <path d="M207 390 C158 344 115 358 111 390 C145 410 180 410 207 390"
+            fill="none" stroke="#367f50" stroke-width="1.5"/>
+      <path d="M214 430 C260 390 302 400 310 430 C278 450 242 450 214 430"
+            fill="none" stroke="#367f50" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="rose-hint">A LITTLE ROSE MADE OF WORDS</div>
+  <p>Every letter carries the same feeling.</p>
+  <button onclick="nextSection()">Continue</button>
+</section>
+
+
+<!-- 2. A MIND FULL OF DREAMS -->
+
+<section id="memory1">
+  <div class="memory-card">
+    <div class="memory-symbol">✧</div>
+    <h2>A Mind Full of Dreams</h2>
+    <p>
+      There is something special about a mind that never stops
+      imagining, questioning and creating.
+      I admire the way you look at possibilities,
+      the curiosity behind your ideas,
+      and the dreams you keep reaching for.
+    </p>
+    <p>
+      Never lose that part of yourself.
+      It is one of the things that makes you remarkable.
+    </p>
+  </div>
+  <button onclick="nextSection()">Next memory</button>
+</section>
+
+
+<!-- 3. THE LITTLE UNIVERSE WE BUILT -->
+
+<section id="memory2">
+  <div class="memory-card">
+    <div class="memory-symbol">♟</div>
+    <h2>The Little Universe We Built</h2>
+    <p>
+      From chess moves to unexpected ideas,
+      from little discussions to big plans,
+      we created a small universe filled with imagination.
+    </p>
+    <p>
+      I remember how much effort you put into your project.
+      Even when things became difficult,
+      I wanted you to remember how much potential
+      your ideas have.
+    </p>
+    <p>
+      Keep building. Keep learning. Keep creating.
+    </p>
+  </div>
+  <button onclick="nextSection()">Next memory</button>
+</section>
+
+
+<!-- 4. A CHRISTMAS TO REMEMBER -->
+
+<section id="memory3">
+  <div class="memory-card">
+    <div class="memory-symbol">✦</div>
+    <h2>A Christmas to Remember</h2>
+    <p>
+      Some moments become special without needing
+      anything extraordinary.
+      A conversation, a game, a familiar presence,
+      and the happiness of sharing little moments again.
+    </p>
+    <p>
+      This Christmas became one of those memories
+      I will always keep close.
+    </p>
+  </div>
+  <button onclick="nextSection()">Next memory</button>
+</section>
+
+
+<!-- 5. THE BEST YEAR -->
+
+<section id="memory4">
+  <div class="memory-card">
+    <div class="memory-symbol">♡</div>
+    <h2>The Best Year</h2>
+    <p>
+      Maybe you don't realise how much the little things matter.
+      Your ideas, your kindness, your determination,
+      and all those moments we shared became
+      beautiful parts of my year.
+    </p>
+    <p>
+      Thank you for being part of so many memories
+      that I will always treasure.
+    </p>
+    <p>
+      You made this the best year of my life.
+    </p>
+  </div>
+  <button onclick="nextSection()">One last thing...</button>
+</section>
+
+
+<!-- 6. THE FINAL DANCE -->
+
+<section id="final">
+  <h1>And the story continues...</h1>
+  <p>Some memories deserve their own little universe.</p>
+
+  <div class="dance-stage">
+    <svg class="dance-svg" viewBox="0 0 560 500"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <!-- Girl silhouette -->
+        <clipPath id="girlShape">
+          <circle cx="190" cy="112" r="42"/>
+          <path d="
+            M157 165
+            C130 185 128 228 138 263
+            L105 420
+            Q190 465 275 420
+            L242 263
+            C252 228 250 185 223 165
+            Z"/>
+        </clipPath>
+
+        <!-- Girl's hair -->
+        <clipPath id="girlHair">
+          <path d="
+            M149 119
+            C133 53 187 42 218 67
+            C254 95 226 157 239 188
+            C209 173 208 136 193 111
+            C179 145 156 156 137 169
+            C145 145 132 133 149 119 Z"/>
+        </clipPath>
+
+        <!-- Boy silhouette -->
+        <clipPath id="boyShape">
+          <circle cx="365" cy="112" r="42"/>
+          <path d="
+            M331 165
+            C304 185 302 228 312 263
+            L285 420
+            Q365 455 445 420
+            L418 263
+            C428 228 426 185 399 165
+            Z"/>
+        </clipPath>
+
+        <!-- Boy's hair -->
+        <clipPath id="boyHair">
+          <path d="
+            M324 105
+            C324 48 401 45 410 103
+            C392 84 370 86 353 101
+            C343 116 335 120 324 105 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Girl: dress and body made of letters -->
+      <g class="dancer-left">
+        <g clip-path="url(#girlShape)" class="dance-text girl-text">
+          <text x="90" y="190">LOVE · DREAMS · ALWAYS · LOVE ·</text>
+          <text x="90" y="207">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="224">FOREVER · MEMORIES · FOREVER ·</text>
+          <text x="90" y="241">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="258">LOVE · DREAMS · ALWAYS · LOVE ·</text>
+          <text x="90" y="275">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="292">FOREVER · MEMORIES · FOREVER ·</text>
+          <text x="90" y="309">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="326">LOVE · DREAMS · ALWAYS · LOVE ·</text>
+          <text x="90" y="343">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="360">FOREVER · MEMORIES · FOREVER ·</text>
+          <text x="90" y="377">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+          <text x="90" y="394">LOVE · DREAMS · ALWAYS · LOVE ·</text>
+          <text x="90" y="411">I LOVE YOU · I LOVE YOU · I LOVE YOU</text>
+        </g>
+
+        <g clip-path="url(#girlHair)" class="dance-text hair-text">
+          <text x="125" y="85">GOLDEN DREAMS · GOLDEN DREAMS</text>
+          <text x="125" y="100">STARS · STARS · STARS · STARS</text>
+          <text x="125" y="115">DREAM · DREAM · DREAM · DREAM</text>
+          <text x="125" y="130">GOLDEN · GOLDEN · GOLDEN</text>
+          <text x="125" y="145">STARS · STARS · STARS · STARS</text>
+          <text x="125" y="160">DREAM · DREAM · DREAM · DREAM</text>
+        </g>
+      </g>
+
+      <!-- Boy: suit and body made of letters -->
+      <g class="dancer-right">
+        <g clip-path="url(#boyShape)" class="dance-text boy-text">
+          <text x="280" y="190">0101 · DREAMS · 1010 · IDEAS</text>
+          <text x="280" y="207">CREATE · LEARN · BUILD · CREATE</text>
+          <text x="280" y="224">0101 · CHESS · 1010 · DREAMS</text>
+          <text x="280" y="241">BUILD · CREATE · LEARN · BUILD</text>
+          <text x="280" y="258">0101 · DREAMS · 1010 · IDEAS</text>
+          <text x="280" y="275">CREATE · LEARN · BUILD · CREATE</text>
+          <text x="280" y="292">0101 · CHESS · 1010 · DREAMS</text>
+          <text x="280" y="309">BUILD · CREATE · LEARN · BUILD</text>
+          <text x="280" y="326">0101 · DREAMS · 1010 · IDEAS</text>
+          <text x="280" y="343">CREATE · LEARN · BUILD · CREATE</text>
+          <text x="280" y="360">0101 · CHESS · 1010 · DREAMS</text>
+          <text x="280" y="377">BUILD · CREATE · LEARN · BUILD</text>
+          <text x="280" y="394">0101 · DREAMS · 1010 · IDEAS</text>
+          <text x="280" y="411">CREATE · LEARN · BUILD · CREATE</text>
+        </g>
+
+        <g clip-path="url(#boyHair)" class="dance-text boy-hair">
+          <text x="305" y="75">CODE · CODE · CODE · CODE</text>
+          <text x="305" y="90">IDEAS · IDEAS · IDEAS · IDEAS</text>
+          <text x="305" y="105">DREAMS · DREAMS · DREAMS</text>
+          <text x="305" y="120">CODE · CODE · CODE · CODE</text>
+          <text x="305" y="135">IDEAS · IDEAS · IDEAS · IDEAS</text>
+        </g>
+      </g>
+
+      <!-- A small curved line to suggest their joined hands -->
+      <path d="M238 210 Q278 180 319 210"
+            fill="none" stroke="#c58b9b" stroke-width="2"
+            stroke-dasharray="4 5"/>
+    </svg>
+  </div>
+
+  <div class="final-words">I LOVE YOU</div>
+  <p class="small-note">EVERY WORD · EVERY MEMORY · EVERY MOMENT</p>
+</section>
+
+
+<script>
+const sectionIds = [
+  "rose",
+  "memory1",
+  "memory2",
+  "memory3",
+  "memory4",
+  "final"
+];
+
+let currentSection = 0;
+
+function showSection(index) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(sectionIds[index]).classList.add("active");
+  currentSection = index;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function nextSection() {
+  if (currentSection < sectionIds.length - 1) {
+    showSection(currentSection + 1);
+  }
+}
+</script>
+
+</body>
+</html>
